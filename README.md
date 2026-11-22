@@ -1,70 +1,48 @@
-# SOMA · 人体解剖与健康
+# SOMA · Interactive 3D Human Anatomy & Health
 
-**ChatGPT Vibe Coding** · 交互式 3D 人体解剖与健康教育网站
+**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)
 
-从认识肌肉、骨骼和神经开始，连接到训练动作，再观察体型与穿衣的变化。SOMA 的主线是理解身体与健康，体型对比是其中一个辅助模块。
+**ChatGPT Vibe Coding** · Interactive WebGL/Three.js 3D Human Anatomy, Muscle-Linked Training & Body Composition Explorer
 
-本项目通过 **ChatGPT Vibe Coding** 方式持续开发与整合。第三方人体模型和渲染库的作者及许可证单独保留；这项制作说明不表示模型由 ChatGPT 原创，也不代表 OpenAI 官方项目或医学认证。
+Start from muscles, bones, and nerves, connect anatomical structures directly to strength-training movements, and inspect A/B body-composition and outfit silhouettes side by side.
 
-![SOMA 实际运行画面：人体解剖首页](docs/images/anatomy.png)
+Built and integrated iteratively via **ChatGPT Vibe Coding**. Third-party 3D anatomical assets and rendering libraries retain their original authors and licenses (see [ASSET-LICENSES.md](ASSET-LICENSES.md)); this project is neither an official OpenAI product nor a clinical/medical diagnostic device.
 
-## 可以探索什么
+![SOMA live view: 3D human anatomy workspace](docs/images/anatomy.png)
 
-| 工作区 | 当前功能 |
+## Workspaces & Capabilities
+
+| Workspace | Capabilities |
 | --- | --- |
-| 人体解剖 | 骨骼、肌肉、神经、血管、器官、淋巴、关节与韧带七套模型，共 2,914 个来源结构；支持选择、搜索、隐藏、独立显示、透明参照和分离观察。 |
-| 部位图谱 | 搜索结构，通过局部 3D 与全身位置双视图理解“在哪里、是什么”。 |
-| 训练与健康 | 深蹲、俯卧撑、划船、弯举四组训练卡，与对应肌肉双向定位；提供 WHO 健康资料入口。 |
-| 体型与穿衣 | 男女体型 A/B 对比，分别调整体脂率与骨骼肌量，观察四类示例体态、姿态和服装轮廓。 |
+| **3D Human Anatomy** | Seven anatomical systems—skeletal, muscular, nervous, vascular, visceral, lymphatic, and articular/ligamentous—spanning **2,914 source structures** with selection, search, hide, isolate, ghost reference, and exploded view modes. |
+| **Regional Atlas** | Search any structure and inspect synchronized local 3D geometry alongside whole-body spatial context (*where it sits and what surrounds it*). |
+| **Training & Health** | Interactive movement cards (squat, push-up, row, curl) bidirectionally linked to primary/secondary target muscles, paired with WHO physical-activity reference entries. |
+| **Body Composition & Fit** | Male/female side-by-side **A/B comparison** adjusting body-fat percentage and skeletal-muscle mass across four posture presets and garment silhouettes, with JSON profile import/export. |
 
-![部位图谱：左侧股骨与全身位置](docs/images/atlas.png)
+![Regional Atlas: left femur with whole-body locator](docs/images/atlas.png)
 
-![体型与穿衣：同一视角下的 A/B 对比](docs/images/body-comparison.png)
+![Body Composition & Fit: synchronized A/B silhouette comparison](docs/images/body-comparison.png)
 
-以上均为当前版本实际渲染截图。解剖截图所用模型的署名与许可见 [素材说明](ASSET-LICENSES.md)。
+## Local Quickstart
 
-## 本地启动
+Requires **Python 3.10+** and a modern WebGL-capable browser. No Node.js install, `npm` build step, or API key is needed to run—all 3D models and Three.js assets are bundled locally.
 
-需要 **Python 3.10 或更高版本**，以及支持 WebGL 的现代浏览器。运行不需要 Node.js、npm 安装或 API 密钥；模型和渲染依赖随工程提供。
+- **Windows one-click**: Extract and double-click `START-SOMA.bat`.
+- **Command line**:
+  ```sh
+  python start.py --port 8766
+  ```
+  Then open [http://127.0.0.1:8766/](http://127.0.0.1:8766/) (binds strictly to localhost; do not open `index.html` directly over `file://`).
 
-Windows：解压工程后双击 `START-SOMA.bat`，在浏览器打开启动窗口给出的地址。
+## Language Support & Scope Boundaries
 
-也可在工程目录运行：
+- **Main Anatomy UI**: Supports **English, 简体中文, 繁體中文, 日本語, Русский, Deutsch, Français, Español**.
+- **Body Composition Module**: Supports **English, 简体中文, 日本語** (other locales fall back cleanly to English).
+- **Simulation Disclaimer**: Body-fat and muscle sliders drive **heuristic visual silhouette approximations** documented in [COMPOSITION-MAPPING.md](COMPOSITION-MAPPING.md)—not anthropometric measurements, medical diagnoses, or clinical prescriptions.
 
-```sh
-python start.py --port 8766
-```
+## Development & Automated Validation
 
-通常地址为 [http://127.0.0.1:8766/](http://127.0.0.1:8766/)。端口被占用时会选择下一个可用端口，以启动输出为准。服务器仅监听本机；首次加载会读取本地模型。不要直接双击 `index.html` 以 `file://` 方式打开。
-
-Windows 后台启动：
-
-```sh
-python start.py --background --port 8766
-```
-
-## 使用建议
-
-1. 从首页的骨骼和肌肉开始，再打开神经等需要的图层。
-2. 点击或搜索一个结构，在部位图谱中观察局部形态与全身位置。
-3. 打开训练卡，查看对应肌肉；选中相关肌肉也可以返回训练卡。
-4. 最后进入体型与穿衣，使用 A/B 对比观察外形示意。
-
-体型参数会在当前页面内保留。需要跨刷新保存时，请导出参数 JSON。
-
-## 语言与当前边界
-
-- 主界面提供简体中文、繁体中文、英语、日语、俄语、德语、法语、西班牙语。部分结构名称保留来源术语；训练正文目前以中文与英文为主。
-- 新版体型模块提供简体中文、英语、日语，其他语言明确回退英文。
-- 体脂率和骨骼肌量用于**近似外形模拟**，不是人体测量、医学诊断或训练效果预测。映射假设公开在 [COMPOSITION-MAPPING.md](COMPOSITION-MAPPING.md)。
-- 解剖模型与体表模型属于不同资产体系，尚未进行内部解剖配准。体型滑块不会变形七套解剖模型。
-- 当前为静态姿态和几何服装适配，没有动作教学动画或布料物理模拟。训练与健康内容仍需专业审核，不能代替个人诊疗或训练处方。
-
-## 开发与验证
-
-应用使用原生 HTML、CSS、JavaScript 和 Three.js。`index.html` 是解剖主入口；`body-composition.html` 是同源加载的体型模块。两部分使用各自的渲染上下文。
-
-可选的开发验证需要 Node.js 22 或更高版本与 Python：
+Built with vanilla HTML, CSS, ES Modules, and Three.js (`index.html` hosts the anatomy viewer; `body-composition.html` hosts the composition module). Optional verification scripts require Node.js 22+ and Python:
 
 ```sh
 node validate-integration.mjs
@@ -73,15 +51,12 @@ node validate-review.mjs
 python validate-startup.py
 ```
 
-现有验证覆盖七套模型解析、训练目标匹配、语言文本与状态恢复。已检查 57 个语言/尺寸/工作区布局场景；这些检查不等于所有设备、医学准确性或全部导出路径都已验收。详见 [验证与实现说明](INTEGRATION-REVIEW.md)。
+Covers 7-layer GLB parsing, muscle-to-exercise bidirectional mapping, 57 locale/viewport layout scenarios, and profile restoration invariants (details in [INTEGRATION-REVIEW.md](INTEGRATION-REVIEW.md)).
 
-`legacy/SOMA-3.4-Refit.html` 保留整合前的源文件，供 `build_integration.py` 生成工作副本；运行入口已包含整合结果。重建会更新 `integration.html`，需检查后再替换 `index.html`。
+## Assets & Licensing
 
-## 素材与许可
+- **Anatomical 3D Data**: **BodyParts3D / DBCLS → Z-Anatomy → Dr. Murat Altun**, distributed under **CC BY-SA 4.0**.
+- **Base Meshes, Hair & Garments**: MakeHuman Community and respective authors (**CC0-1.0**).
+- **Three.js**: **MIT License**.
 
-- 解剖数据：**BodyParts3D / DBCLS → Z-Anatomy → Dr. Murat Altun**，保留来源署名，当前 GLB 按 **CC BY-SA 4.0** 分发。
-- 人体形态、头发与选用衣物：MakeHuman Community 及各资产作者，**CC0-1.0**。
-- Three.js：**MIT**，许可证随库保留。
-- 应用代码尚未另外授予统一的开源许可证。仓库公开不改变第三方素材的许可条件。
-
-完整作者、固定版本、派生处理及截图许可见 [ASSET-LICENSES.md](ASSET-LICENSES.md)。
+Full provenance, pinned versions, and screenshot notices are documented in [ASSET-LICENSES.md](ASSET-LICENSES.md).
