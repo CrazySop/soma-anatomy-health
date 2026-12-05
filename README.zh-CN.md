@@ -1,5 +1,7 @@
 # SOMA · 人体解剖与健康
 
+> **共同参与。** 本项目由 ChatGPT、Grok Build、Devin 与 Antigravity 共同参与完成。维护者设定目标、审阅结果，并决定最终取舍。这是独立项目，并非 OpenAI、xAI、Cognition 或 Google 的官方产品。
+
 [English](README.md) | [日本語](README.ja.md) | **简体中文** | [Deutsch](README.de.md)
 
 **ChatGPT Vibe Coding** · 交互式 3D 人体解剖与健康教育网站

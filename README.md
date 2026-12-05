@@ -1,5 +1,7 @@
 # SOMA · Interactive 3D Human Anatomy & Health
 
+> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.
+
 **English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)
 
 **ChatGPT Vibe Coding** · Interactive WebGL/Three.js 3D Human Anatomy, Muscle-Linked Training & Body Composition Explorer

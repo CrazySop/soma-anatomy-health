@@ -1,5 +1,7 @@
 # SOMA · インタラクティブ 3D 人体解剖・ヘルスケア図鑑
 
+> **共同参加。** このプロジェクトは ChatGPT、Grok Build、Devin、Antigravity が共同で参加して作られています。メンテナーが目標を定め、結果を確認し、採用を決めています。OpenAI、xAI、Cognition、Google の公式製品ではありません。
+
 [English](README.md) | **日本語** | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)
 
 **ChatGPT Vibe Coding** · WebGL / Three.js による 3D 人体解剖・筋連動トレーニング・体型比較プラットフォーム
