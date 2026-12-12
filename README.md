@@ -1,8 +1,14 @@
 # SOMA · Interactive 3D Human Anatomy & Health
 
-> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.
+**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)　·　**[Project overview ↗](https://crazysop.github.io/projects/soma-anatomy-health/)**
 
-**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Deutsch](README.de.md)
+`Local demo` · WebGL · Three.js · Python
+
+**Pick a muscle on a 3D model, explore related exercises and compare two body compositions.**
+
+Use Python 3.10+ and run `python start.py --port 8766` with a WebGL browser. For education, not medical diagnosis.
+
+[Asset licenses](ASSET-LICENSES.md)
 
 **ChatGPT Vibe Coding** · Interactive WebGL/Three.js 3D Human Anatomy, Muscle-Linked Training & Body Composition Explorer
 
@@ -62,3 +68,7 @@ Covers 7-layer GLB parsing, muscle-to-exercise bidirectional mapping, 57 locale/
 - **Three.js**: **MIT License**.
 
 Full provenance, pinned versions, and screenshot notices are documented in [ASSET-LICENSES.md](ASSET-LICENSES.md).
+
+---
+
+> **Joint participation.** ChatGPT, Grok Build, Devin, and Antigravity worked on this project together. The maintainer set the goals, reviewed the results, and decided what to keep. This is an independent project, not an official product of OpenAI, xAI, Cognition, or Google.
